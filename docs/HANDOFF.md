@@ -5,8 +5,8 @@ the repository as a whole — read that first for build/run, the two-phase
 algorithm, the heights mechanism, the traps, and the checking recipe. This
 page covers what a separate strand of work established about **`S/α₁`, the
 gradings, and the group structures**, with the arguments rather than just the
-conclusions, so they do not have to be re-derived. Commits `74bbdf1` ..
-`4ca4485` on `prime3`.
+conclusions, so they do not have to be re-derived. Commits `8c5104e` ..
+`3cc2ffb` on `prime3`.
 
 ## 0. What happened, in brief
 
@@ -31,7 +31,7 @@ Four corrections came out of the same work:
 3. **A real bug**, raised by another agent and confirmed by a probe against
    the live types: `reduce_BPBP_mod_I` had `BPBP`'s exponent slots
    transposed, so every off-diagonal coaction entry reduced to zero and phase
-   1 silently received a *split* comodule. Fixed in `35c6370`; see
+   1 silently received a *split* comodule. Fixed in `df253af`; see
    `../CLAUDE.md` trap 2. The sphere regression structurally could not catch
    it — the sphere's coaction is `1`, which reduces correctly either way.
 4. **The stem-4 class**, which was challenged as obviously wrong and turned

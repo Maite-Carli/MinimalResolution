@@ -101,7 +101,7 @@ and height-aware `load_etaL`/`load_R2L`/`load_delta` (`BP.cpp`);
    So `BPBP_opers.monomial(singleVar(1,1), unit(1))` is `η_R(v_1)`, **not**
    `t_1`. Use `BP_Op::h0()`/`t1()`.
 2. **That exact confusion was a live bug.** `reduce_BPBP_mod_I` had the slots
-   transposed (fixed in `35c6370`): it sent `t_1 ↦ 0` and `η_R(v_1) ↦ t_1`
+   transposed (fixed in `df253af`): it sent `t_1 ↦ 0` and `η_R(v_1) ↦ t_1`
    (the `v`-exponent reinterpreted as a `t`-exponent, since `P`'s monomials
    use the same encoding), so phase 1 silently received a *split* comodule.
    Invisible for the sphere
