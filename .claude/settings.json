@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -C \"$CLAUDE_PROJECT_DIR\" config user.name 'Maite Carli' && git -C \"$CLAUDE_PROJECT_DIR\" config user.email '116677901+Maite-Carli@users.noreply.github.com'"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -21,6 +21,26 @@ program actually prints, the cofiber long exact sequence for `S/α₁` and the
 `Ext^0` class it forces in stem 4, and which group structures the `a0` tables
 prove rather than suggest.
 
+## Commits: Maite authors, Claude co-authors
+
+Every commit is authored **and** committed by
+`Maite Carli <116677901+Maite-Carli@users.noreply.github.com>` (her GitHub
+noreply address, chosen to keep her personal address out of the history),
+with Claude credited only by a trailer at the end of the message:
+
+```
+Co-Authored-By: Claude <model name> <noreply@anthropic.com>
+```
+
+This is the convention of `ebelmont/MinimalResolution`, and the whole history
+of `prime3` was rewritten to follow it (December 2026). Never commit as
+`Claude <noreply@anthropic.com>`, which is what a fresh cloud container's
+global git config says. The SessionStart hook in `.claude/settings.json` sets
+the repository-local `user.name`/`user.email` to the identity above, so plain
+`git commit` is already right; if `git var GIT_AUTHOR_IDENT` says otherwise
+(hooks disabled, a fresh clone outside the project), set them before
+committing. When rewriting or amending, keep the original dates.
+
 ## Build and run
 
 ```sh
