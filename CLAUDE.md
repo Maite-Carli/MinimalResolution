@@ -177,15 +177,18 @@ Run all of this. The first item is the one that catches most mistakes.
 ./ses_check.py 30 -c alpha_1                       # 17 agree, 15 sharp, 0 mismatch
 
 # 4. the committed examples must still redraw themselves byte for byte
-for c in sphere alpha_1 mod_p; do
+for c in sphere alpha_1 mod_p alpha_1_mod_p mod_p_v1; do
   ./anss_chart.py 30 -c $c -d example_data -o /tmp/r.svg
   cmp /tmp/r.svg example_data/30_${c}anss_E2.svg
 done
+python3 anss_interactive.py 30 -d example_data --all -o /tmp/r.html
+cmp /tmp/r.html example_data/30_interactive.html
+python3 -m unittest tests.test_anss_interactive     # 6 tests, OK
 
 # 5. all four build scripts warning-free with -Wall
 ```
 
-`example_data/` holds three complete runs at `t=30, length=8` precisely so
+`example_data/` holds five complete runs at `t=30, length=8` precisely so
 that (4) works; keep it complete if you add to it.
 
 When documenting a command or a code sample, **run it verbatim from an empty

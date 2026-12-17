@@ -305,8 +305,8 @@ whole page against the sphere's automatically.
 
 ### Worked examples you can re-run
 
-`example_data/` holds three finished runs at `t = 30, length = 8` — the
-sphere, `S/α₁` and `S/p` — each as the tables the chart reads plus the SVG it
+`example_data/` holds five finished runs at `t = 30, length = 8` — the
+sphere, `S/α₁`, `S/p`, `S/α₁ ∧ S/p` and `V(1) = S/(p, v₁)` — each as the tables the chart reads plus the SVG it
 produced. They are complete, so each redraws itself byte for byte:
 
 ```sh
@@ -315,9 +315,9 @@ cmp /tmp/check.svg example_data/30_mod_panss_E2.svg    # identical
 ```
 
 That makes them a regression test on the chart as well as an illustration: a
-change that alters any of the three shows up as a `cmp` failure. Each run
+change that alters any of the five shows up as a `cmp` failure. Each run
 contributes `AANSS_table.txt` (the classes), `AANSS_h0.txt` (α₁ lines),
-`AANSS_a0.txt` or `AANSS_a1.txt` (the summand structure — `a<n>` per the
+`AANSS_a0.txt`, `AANSS_a1.txt` or `AANSS_a2.txt` (the summand structure — `a<n>` per the
 height) and `run_info.txt` (the ring). Drop any one of them and the redraw
 degrades: without `h0` the α₁ lines vanish, without `a0` the towers are
 understated, and without `run_info.txt` the `S/p` example refuses to draw at
